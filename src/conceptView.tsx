@@ -1,6 +1,7 @@
 import * as React from 'react'
 import {Checkbox, FormControlLabel, styled, Tooltip, tooltipClasses, TooltipProps} from "@mui/material"
-import {TreeItem, treeItemClasses, TreeItemProps, TreeView} from "@mui/lab"
+import {SimpleTreeView} from "@mui/x-tree-view/SimpleTreeView"
+import {TreeItem, treeItemClasses, TreeItemProps} from "@mui/x-tree-view/TreeItem"
 import {ChevronRight, ExpandMore} from '@mui/icons-material'
 import {Node} from "./generator";
 
@@ -41,9 +42,10 @@ function StyledTreeItem(props: StyledTreeItemProps) {
           [`& .${treeItemClasses.iconContainer}`]: {px: 1},
           [`& .${treeItemClasses.content}`]: {
             px: 0,
+            py: 0,
             borderRadius: (theme) => theme.spacing(2),
           },
-          [`& .${treeItemClasses.group}`]: {mx: 2}
+          [`& .${treeItemClasses.groupTransition}`]: {mx: 2}
         }}
         label={
           <FormControlLabel
@@ -84,12 +86,12 @@ export default class ConceptNavigator extends React.Component<ConceptNavigatorPr
     return route.map(i => i.toString()).join('-')
   }
 
-  renderSubTree(node: Node[], route: number[]): JSX.Element {
+  renderSubTree(node: Node[], route: number[]): React.JSX.Element {
     if (node === undefined || route.length >= 5) {
       console.error("Tree is nested too deeply.", node)
       return <></>
     }
-    let treeEntries: JSX.Element[] = []
+    let treeEntries: React.JSX.Element[] = []
     node.forEach((item, index) => {
       let newRoute = [...route, index]
       let children = null
@@ -100,7 +102,7 @@ export default class ConceptNavigator extends React.Component<ConceptNavigatorPr
       treeEntries.push(
         <StyledTreeItem
           key={key}
-          nodeId={key}
+          itemId={key}
           item={item}
           route={newRoute}
           handleChange={this.props.handleChange}
@@ -113,16 +115,15 @@ export default class ConceptNavigator extends React.Component<ConceptNavigatorPr
 
   render() {
     return <>
-      <TreeView
+      <SimpleTreeView
         aria-label="Concept selector"
-        defaultCollapseIcon={<ExpandMore/>}
-        defaultExpandIcon={<ChevronRight/>}
+        slots={{collapseIcon: ExpandMore, expandIcon: ChevronRight}}
         sx={{minHeight: 400, overflowY: 'auto', overflowX: 'visible'}}
-        expanded={[...this.props.expanded]}
-        selected={this.props.selected}
+        expandedItems={[...this.props.expanded]}
+        selectedItems={this.props.selected || null}
       >
         {this.renderSubTree(this.props.stateTree, [])}
-      </TreeView>
+      </SimpleTreeView>
     </>
   }
 }

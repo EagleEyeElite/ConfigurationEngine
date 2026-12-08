@@ -1,16 +1,10 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import {BrowserHistoryOptions, createBrowserHistory} from 'history';
+import {createRoot} from 'react-dom/client';
 import {Box, Container, ThemeProvider} from "@mui/material"
 import {theme} from "./theme";
 import Generator from './generator';
 
-
-export const history = createBrowserHistory({
-  basename: process.env.PUBLIC_URL
-} as BrowserHistoryOptions);
-
-ReactDOM.render(
+createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <ThemeProvider theme={theme}>
       <Box sx={{display: 'flex', flexFlow: 'column', height: '100vh'}}>
@@ -26,6 +20,5 @@ ReactDOM.render(
         </Container>
       </Box>
     </ThemeProvider>
-  </React.StrictMode>,
-  document.getElementById('root')
+  </React.StrictMode>
 );

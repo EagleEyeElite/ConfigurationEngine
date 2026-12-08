@@ -28,7 +28,7 @@ export function CopyButton(props: { text: string }) {
         setOpen(false)
       }}
       message={message}
-      ContentProps={{sx: {bgcolor: 'primary.light'}}}
+      slotProps={{content: {sx: {bgcolor: 'primary.light'}}}}
     />
   </>
 }

@@ -14,12 +14,9 @@ type OwnGridProps = {
  * They are fully responsive and match the layout.
  */
 function GridItem(props: React.PropsWithChildren<OwnGridProps>) {
-  return <Grid item xs={12} md={6} sx={{display: 'flex', flexDirection: "column"}}>
+  return <Grid size={{xs: 12, md: 6}} sx={{display: 'flex', flexDirection: "column"}}>
     <Container maxWidth={'sm'} disableGutters sx={{display: 'flex', flexDirection: "column", flexGrow: 1}}>
       <Paper sx={{
-        ...(theme: { typography: { body2: any } }) => ({
-          ...theme.typography.body2,
-        }),
         color: (theme) => theme.palette.text.secondary,
         p: 2,
         flexGrow: 1,
@@ -153,7 +150,7 @@ export default class Generator extends React.Component<{}, State> {
    * Displays text based on selected concept configuration.
    */
   renderText() {
-    let output: JSX.Element[] = []
+    let output: React.JSX.Element[] = []
     let copyText = ""
     for (let i of [...this.getSelection(this.state.tree)]) {
       let element = text[i as (keyof typeof text)]
@@ -187,7 +184,7 @@ export default class Generator extends React.Component<{}, State> {
   render() {
     return <>
       <Box sx={{p: 6, background: theme => theme.design.background}}>
-        <Typography variant="h2" align="center" color="white">
+        <Typography variant="h2" align="center" sx={{color: 'common.white'}}>
           Config Engine
         </Typography>
       </Box>

@@ -2,25 +2,22 @@
 
 ## Setup
 
-1. Install [Node.js][1] and [yarn][2]
-2. `cd repro`
-3. `yarn install`
+1. Install [Node.js][1] (the current LTS)
+2. `npm install`
 
 ## Available Scripts
 
-### development
-In the project directory, you can run:
+`npm start`
 
-`yarn start`
-
-Runs the app in the development mode.\
+Runs the app in development mode (Vite).\
 Open [http://localhost:8100](http://localhost:8100) to view it in the browser.
+The page reloads when you make edits.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+`npm run build`
 
-`yarn run build`
+Type-checks and builds the static site into `dist/`.
+
+`docker compose up --build` serves the production build at
+[http://localhost:8080](http://localhost:8080).
 
 [1]: https://nodejs.org/
-
-[2]: https://classic.yarnpkg.com/en/docs/install/
