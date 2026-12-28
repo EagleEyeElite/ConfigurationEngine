@@ -46,12 +46,19 @@ spec:
         runAsGroup: 101
         seccompProfile:
           type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: { sizeLimit: 16Mi }
       containers:
         - name: web
           image: registry.k8s.gated.conrad-klaus.de/configuration-engine:latest
           imagePullPolicy: Always
+          # Read-only image (2026-12-28, Trivy KSV-0014): nginx writes only its pid
+          # and temp files, to /tmp (an emptyDir).
+
           securityContext:
             allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
             capabilities:
               drop: ["ALL"]
           ports:
@@ -69,6 +76,8 @@ spec:
             preStop:
               sleep: { seconds: 5 }
           # 128 MiB since gVisor (2026-12-28): the sandbox counts too.
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
           resources:
             requests:
               cpu: "10m"
