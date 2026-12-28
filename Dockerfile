@@ -22,8 +22,8 @@ USER root
 # behind the Alpine repo's security fixes between nginx releases).
 RUN apk update && apk upgrade --no-cache
 # Health server for the kubelet's probes (2026-12-28): its own port, 8081,
-# which is neither in the Service nor allowed by the NetworkPolicy, so the
-# probe path is never on the internet and the site's paths stay probe-free.
+# which is not in the Service, so no route leads to it: the probe path
+# is never on the internet and the site's paths stay probe-free.
 RUN printf '%s\n' 'server {' '  listen 8081;' '  access_log off;' '  location = /healthz { default_type text/plain; return 200 ok; }' '  location / { return 404; }' '}' > /etc/nginx/conf.d/health.conf
 USER 101
 

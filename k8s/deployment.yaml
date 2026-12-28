@@ -67,7 +67,7 @@ spec:
             - name: health
               containerPort: 8081
           # Probes on the health server (port 8081, in the image): not in the
-          # Service, not allowed by the NetworkPolicy, only the kubelet asks.
+          # Service, so no route leads to it; only the kubelet asks.
           # Readiness waits 5 s: before that the node's network policy may
           # not let Traefik in yet (502s seen with gVisor's fast starts).
           readinessProbe:
