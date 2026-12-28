@@ -64,14 +64,21 @@ spec:
           ports:
             - name: http
               containerPort: 8080
-          # Not ready before 5 s: without a probe the pod took traffic the moment
-          # it started, before the node's network policy let Traefik in (502s,
-          # seen with gVisor's faster starts, 2026-12-28).
+            - name: health
+              containerPort: 8081
+          # Probes on the health server (port 8081, in the image): not in the
+          # Service, not allowed by the NetworkPolicy, only the kubelet asks.
+          # Readiness waits 5 s: before that the node's network policy may
+          # not let Traefik in yet (502s seen with gVisor's fast starts).
           readinessProbe:
-            tcpSocket:
-              port: http
+            httpGet: { path: /healthz, port: health }
             initialDelaySeconds: 5
             periodSeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: health }
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
           lifecycle:
             preStop:
               sleep: { seconds: 5 }
