@@ -30,6 +30,9 @@ spec:
         kubernetes.io/hostname: k3s-apps-vm
       # The image (nginx-unprivileged) runs as uid 101 on port 8080; the
       # namespace enforces the `restricted` Pod Security Standard.
+      # gVisor (personal-infrastructure incus.ts gvisor): this pod faces the
+      # internet, so a kernel bug in its reach is not the VM's kernel.
+      runtimeClassName: gvisor
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
@@ -47,12 +50,21 @@ spec:
           ports:
             - name: http
               containerPort: 8080
+          # Not ready before 5 s: without a probe the pod took traffic the moment
+          # it started, before the node's network policy let Traefik in (502s,
+          # seen with gVisor's faster starts, 2026-12-28).
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          # 128 MiB since gVisor (2026-12-28): the sandbox counts too.
           resources:
             requests:
               cpu: "10m"
               memory: "16Mi"
             limits:
-              memory: "64Mi"
+              memory: "128Mi"
 ---
 apiVersion: v1
 kind: Service
@@ -80,7 +92,7 @@ metadata:
 spec:
   parentRefs:
     - name: public
-      namespace: kube-system
+      namespace: gateway
   hostnames:
     - configurator.conrad-klaus.de
   rules:
