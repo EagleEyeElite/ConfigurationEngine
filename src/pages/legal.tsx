@@ -27,7 +27,7 @@ function LegalPage({page}: { page: string }) {
   const {title, items} = pages[page]
   return <>
     <Box sx={{p: 6, background: theme => theme.design.background}}>
-      <Typography variant="h2" align="center" sx={{color: 'common.white'}}>{title}</Typography>
+      <Typography variant="h2" align="center" sx={{color: 'common.white', fontSize: {xs: '2.5rem', sm: '3.75rem'}}}>{title}</Typography>
     </Box>
     <Box sx={{flexGrow: 1, p: 2, background: theme => theme.design.lightGray}}>
       <Container maxWidth="sm" disableGutters>
