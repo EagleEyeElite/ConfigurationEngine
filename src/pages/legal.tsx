@@ -31,7 +31,8 @@ function LegalPage({page}: { page: string }) {
     </Box>
     <Box sx={{flexGrow: 1, p: 2, background: theme => theme.design.lightGray}}>
       <Container maxWidth="sm" disableGutters>
-        <Button href="/" startIcon={<ArrowBackIcon/>} sx={{mb: 1.5}}>Zum Konfigurator</Button>
+        {/* ml -1 takes back the text button's own 8px padding: the arrow lines up with the card edge. */}
+        <Button href="/" startIcon={<ArrowBackIcon/>} sx={{mb: 1.5, ml: -1}}>Zum Konfigurator</Button>
         <Paper sx={{p: 3, color: theme => theme.palette.text.secondary}}>
           {items.map(({label, body}, i) => <Box key={label} sx={{mb: i < items.length - 1 ? 2.5 : 0}}>
             <Typography variant="overline" sx={{color: 'primary.main', fontWeight: 'bold'}}>{label}</Typography>
