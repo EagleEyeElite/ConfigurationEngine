@@ -21,6 +21,10 @@ USER root
 # Patch OS packages to the current Alpine security level (the base can lag
 # behind the Alpine repo's security fixes between nginx releases).
 RUN apk update && apk upgrade --no-cache
+# /datenschutz without .html (2026-12-29): a path without extension is tried
+# as <path>.html too. Fails the build if the stock config changes.
+RUN sed -i 's|index  index.html index.htm;|index  index.html index.htm;\n        try_files $uri $uri.html $uri/ =404;|' /etc/nginx/conf.d/default.conf \
+ && grep -q 'try_files' /etc/nginx/conf.d/default.conf
 # Health server for the kubelet's probes (2026-12-28): its own port, 8081,
 # which is not in the Service, so no route leads to it: the probe path
 # is never on the internet and the site's paths stay probe-free.
