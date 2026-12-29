@@ -6,20 +6,36 @@
 <meta name="robots" content="noindex">
 <title>Datenschutz</title>
 <style>
-:root{color-scheme:light dark}
-body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:38rem;margin:0 auto;padding:3rem 1.25rem}
-h1{font-size:1.5rem;margin:0 0 1rem}
-a{color:inherit}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:4rem 1.25rem;
+ font:15px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#404040;
+ background:radial-gradient(40rem 30rem at 20% 25%,rgba(99,102,241,.18),transparent 60%),
+ radial-gradient(40rem 30rem at 80% 70%,rgba(163,230,53,.18),transparent 60%),#fafafa}
+.card{width:100%;max-width:32rem;background:rgba(255,255,255,.7);backdrop-filter:blur(20px);
+ border:1px solid rgba(0,0,0,.05);border-radius:1.5rem;box-shadow:0 10px 50px -12px rgba(0,0,0,.15);padding:3rem}
+.back{font-size:.875rem;color:#6b6b6b;text-decoration:none}
+.back:hover{color:#171717}
+h1{margin:2rem 0 2.5rem;font-size:2.25rem;font-weight:900;letter-spacing:-.02em;color:#292929}
+dt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:#8a8a8a}
+dd{margin:.35rem 0 1.75rem}
+dd:last-child{margin-bottom:0}
+dd a{color:#292929;text-underline-offset:4px;text-decoration-color:rgba(41,41,41,.25)}
+dd a:hover{text-decoration-color:#292929}
+@media(max-width:480px){.card{padding:2rem}}
 </style>
 </head>
 <body>
-<main>
+<main class="card">
+<a class="back" href="/">← Startseite</a>
 <h1>Datenschutz</h1>
-<p>Verantwortlich: Conrad Klaus, <a href="mailto:contact@conrad-klaus.de">contact@conrad-klaus.de</a></p>
-<p>Diese private Website wird über Cloudflare ausgeliefert. Der Server speichert technische Zugriffsdaten (z.&nbsp;B. IP-Adresse, Zeit, aufgerufene Seite).</p>
-<p>Für eine anonyme Besucherstatistik nutze ich Umami auf meinem eigenen Server, ohne Cookies und ohne Speicherung von IP-Adressen.</p>
-<p><a href="/">← Startseite</a></p>
+<dl>
+<dt>Verantwortlich</dt>
+<dd>Conrad Klaus · <a href="mailto:contact@conrad-klaus.de">contact@conrad-klaus.de</a></dd>
+<dt>Auslieferung</dt>
+<dd>Diese Website wird via Cloudflare ausgeliefert. Der Server speichert technische Zugriffsdaten (z.&nbsp;B. IP-Adresse, Zeit, aufgerufene Seite).</dd>
+<dt>Statistik</dt>
+<dd>Anonyme Nutzungsstatistiken werden ohne Cookies gespeichert.</dd>
+</dl>
 </main>
 </body>
 </html>
