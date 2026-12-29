@@ -1,8 +1,17 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
-import {Box, Container, ThemeProvider} from "@mui/material"
+import {Box, Button, Container, Grid, ThemeProvider} from "@mui/material"
 import {theme} from "./theme";
 import Generator from './generator';
+
+function Footer() {
+  return <footer>
+    <Grid container sx={{justifyContent: 'flex-end', p: 1, pb: 3}}>
+      <Button>Impressum</Button>
+      <Button>Datenschutz</Button>
+    </Grid>
+  </footer>
+}
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -17,6 +26,7 @@ createRoot(document.getElementById('root')!).render(
           flexDirection: 'column'
         }}>
           <Generator/>
+          <Footer/>
         </Container>
       </Box>
     </ThemeProvider>
