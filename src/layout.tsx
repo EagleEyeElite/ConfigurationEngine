@@ -1,13 +1,19 @@
 import * as React from 'react'
-import {Box, Button, Container, Grid, ThemeProvider} from "@mui/material"
+import {Box, Button, Container, ThemeProvider} from "@mui/material"
 import {theme} from "./theme";
 
 export function Footer() {
-  return <footer>
-    <Grid container sx={{justifyContent: 'flex-end', alignItems: 'center', px: 1, py: 1.5}}>
-      <Button href="/datenschutz">Datenschutz</Button>
-    </Grid>
-  </footer>
+  // A fixed-height bar whose content is centred vertically by the flex
+  // layout, so the link sits in the middle whatever its own size.
+  return <Box component="footer" sx={{
+    height: 60,
+    px: 1,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  }}>
+    <Button href="/datenschutz">Datenschutz</Button>
+  </Box>
 }
 
 /** The page frame every page shares: theme, centred shadowed column, footer. */
