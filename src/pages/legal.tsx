@@ -31,8 +31,9 @@ function LegalPage({page}: { page: string }) {
     </Box>
     <Box sx={{flexGrow: 1, p: 2, background: theme => theme.design.lightGray}}>
       <Container maxWidth="sm" disableGutters>
-        {/* ml -2: 16px left of the card, so the arrow stands just outside its edge. */}
-        <Button href="/" startIcon={<ArrowBackIcon/>} sx={{mb: 1.5, ml: -2}}>Zum Konfigurator</Button>
+        {/* 16px left of the card from sm up; on phones the grey margin is only 16px,
+            so there the arrow lines up with the card edge (takes back the button's 8px padding). */}
+        <Button href="/" startIcon={<ArrowBackIcon/>} sx={{mb: 1.5, ml: {xs: -1, sm: -2}}}>Zum Konfigurator</Button>
         <Paper sx={{p: 3, color: theme => theme.palette.text.secondary}}>
           {items.map(({label, body}, i) => <Box key={label} sx={{mb: i < items.length - 1 ? 2.5 : 0}}>
             <Typography variant="overline" sx={{color: 'primary.main', fontWeight: 'bold'}}>{label}</Typography>
