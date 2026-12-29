@@ -37,9 +37,9 @@ spec:
         kubernetes.io/hostname: k3s-apps-vm
       # The image (nginx-unprivileged) runs as uid 101 on port 8080; the
       # namespace enforces the `restricted` Pod Security Standard.
-      # gVisor (personal-infrastructure incus.ts gvisor): this pod faces the
-      # internet, so a kernel bug in its reach is not the VM's kernel.
-      runtimeClassName: gvisor
+      # No gVisor (runc): tried 2026-12-28, but its network stack answered
+      # a quarter of new connections 20-40 ms late (slow reloads). The
+      # public VM is the isolation boundary.
       securityContext:
         runAsNonRoot: true
         runAsUser: 101
