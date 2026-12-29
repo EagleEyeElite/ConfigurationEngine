@@ -1,6 +1,7 @@
 import * as React from 'react'
 import {createRoot} from 'react-dom/client';
 import {Box, Button, Container, Link, Paper, Typography} from '@mui/material'
+import ArrowBackIcon from '@mui/icons-material/ArrowBack'
 import {Shell} from '../layout'
 
 type Item = { label: string, body: React.ReactNode }
@@ -19,16 +20,9 @@ const pages: Record<string, { title: string, items: Item[] }> = {
       {label: 'Statistik', body: 'Anonyme Nutzungsstatistiken werden ohne Cookies gespeichert.'},
     ],
   },
-  impressum: {
-    title: 'Impressum',
-    items: [
-      {label: 'Betreiber', body: 'Conrad Klaus'},
-      {label: 'Kontakt', body: mail},
-    ],
-  },
 }
 
-/** Datenschutz and Impressum, in the generator's look: gradient header, grey area, card. */
+/** Datenschutz, in the generator's look: gradient header, grey area, card. */
 function LegalPage({page}: { page: string }) {
   const {title, items} = pages[page]
   return <>
@@ -37,12 +31,12 @@ function LegalPage({page}: { page: string }) {
     </Box>
     <Box sx={{flexGrow: 1, p: 2, background: theme => theme.design.lightGray}}>
       <Container maxWidth="sm" disableGutters>
+        <Button href="/" startIcon={<ArrowBackIcon/>} sx={{mb: 1.5}}>Zum Konfigurator</Button>
         <Paper sx={{p: 3, color: theme => theme.palette.text.secondary}}>
-          {items.map(({label, body}) => <Box key={label} sx={{mb: 2.5}}>
+          {items.map(({label, body}, i) => <Box key={label} sx={{mb: i < items.length - 1 ? 2.5 : 0}}>
             <Typography variant="overline" sx={{color: 'primary.main', fontWeight: 'bold'}}>{label}</Typography>
             <Typography>{body}</Typography>
           </Box>)}
-          <Button href="/" variant="outlined" sx={{mt: 1}}>← Zum Konfigurator</Button>
         </Paper>
       </Container>
     </Box>

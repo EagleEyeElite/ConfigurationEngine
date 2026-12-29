@@ -4,8 +4,7 @@ import {theme} from "./theme";
 
 export function Footer() {
   return <footer>
-    <Grid container sx={{justifyContent: 'flex-end', p: 1, pb: 3}}>
-      <Button href="/impressum">Impressum</Button>
+    <Grid container sx={{justifyContent: 'flex-end', alignItems: 'center', px: 1, py: 1.5}}>
       <Button href="/datenschutz">Datenschutz</Button>
     </Grid>
   </footer>
