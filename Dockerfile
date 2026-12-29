@@ -3,7 +3,7 @@ FROM docker.io/library/node:26-alpine AS builder
 WORKDIR /home/node/app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
-COPY index.html tsconfig.json vite.config.ts ./
+COPY index.html datenschutz.html impressum.html tsconfig.json vite.config.ts ./
 COPY public public
 COPY src src
 RUN npm run build
